@@ -10,10 +10,11 @@ LINE = "Fifth snooze. The blanket filed for custody, the floor is freezing, and 
 
 
 def main():
+    # Gate: one line, 1-139 chars, no newlines, CRs, or control characters.
     if not (1 <= len(LINE) <= 139):
         print(f"entry length {len(LINE)} out of range 1-139", file=sys.stderr)
         return 1
-    if "\n" in LINE or "\r" in LINE:
+    if any(ord(ch) < 32 for ch in LINE):
         print("entry must be a single line", file=sys.stderr)
         return 1
     if LINE != LINE.strip():
